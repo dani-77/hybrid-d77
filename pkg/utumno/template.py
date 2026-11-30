@@ -32,14 +32,14 @@
 # Both are in cports' user tier and are declared here, not only in the
 # ISO package set, so h77-update pulls them in on installed systems too.
 pkgname = "utumno"
-pkgver = "0.4.1"
+pkgver = "0.5.0"
 pkgrel = 0
 depends = ["quickshell-h77", "eww", "atop"]
 pkgdesc = "Minimal Quickshell desktop shell for Wayland compositors"
 license = "MIT"
 url = "https://github.com/dani-77/utumno"
 source = f"{url}/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "6196f6bd080c04f3b646a87f6b882a15c0144352c25a6549586e8be4a1bbb555"
+sha256 = "6dc986f59cf257e5813d876557916a6989e82ea3ec0585b3538d76655e94f107"
 
 
 def install(self):
