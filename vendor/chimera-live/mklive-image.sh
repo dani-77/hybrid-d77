@@ -252,10 +252,33 @@ niri xwayland-satellite swaybg swaync swayidle xdg-desktop-portal-gnome \
 quickshell-h77 matugen utumno qsd77 upower eww atop \
 h77-niri-dots"
         ;;
+    spitfire)
+        # hybrid-d77's third variant (2026-11-30): spitfire, the user's
+        # own Smithay compositor, with pmMac (Quickshell) as the shell --
+        # d77void's pmmac variant, adapted (pkg/h77-spitfire-dots).
+        # spitfire, pmmac and amorphis are built here (pkg/), the rest is
+        # cports. pmmac's own depends= bring amorphis (whose PAM policy
+        # mklive.sh copies to /etc/pam.d), awww, matugen, qsd77,
+        # quickshell-h77, qt6-qtmultimedia, upower and wlsunset; listed
+        # anyway for clarity. Portals follow spitfire's own
+        # spitfire-portals.conf: gtk by default (xdg-desktop-portal-gtk
+        # is in H77_COMMON_PKGS), wlr for screenshots and screen sharing,
+        # gnome-keyring for secrets. xwayland-satellite runs X11 apps
+        # (also spitfire's own depends=). swayidle: idle and before-sleep
+        # lock through pmMac (`pmmac lock`). alacritty: the terminal, as
+        # on d77void's pmmac (user's pick). No swaync: pmMac shows the
+        # notifications itself. No ollama: not in cports, so pmMac's
+        # assistant stays off.
+        PKGS="${BASE_PKGS} ${H77_COMMON_PKGS} \
+spitfire xwayland-satellite xdg-desktop-portal-wlr gnome-keyring swayidle \
+alacritty quickshell-h77 qsd77 pmmac amorphis awww matugen qt6-qtmultimedia \
+upower wlsunset \
+h77-spitfire-dots"
+        ;;
     *)
         echo "unknown image type: $IMAGE"
         echo
-        echo "supported image types: base gnome plasma sway niri"
+        echo "supported image types: base gnome plasma sway niri spitfire"
         exit 1
         ;;
 esac

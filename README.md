@@ -129,6 +129,18 @@ pkg/qsd77/                     qsd77 (Go CLI for Utumno's IPC), from its
                                own tagged release
 pkg/matugen/                   matugen (not in cports), which Utumno uses
                                to theme itself after the wallpaper
+pkg/spitfire/                  spitfire, the user's own Smithay compositor,
+                               for the spitfire variant
+pkg/pmmac/                     pmMac (Quickshell shell, macOS-inspired),
+                               the spitfire variant's shell, with its
+                               WhiteSur-pmMac icon theme
+pkg/amorphis/                  amorphis screen locker; ships the PAM policy
+                               pmMac's lock screen also reads (mklive.sh
+                               copies it to /etc/pam.d)
+pkg/h77-spitfire-dots/         spitfire config.lua (pmMac), .profile,
+                               README.md, wallpapers, dock pins
+pkg/guzzinit/                  Guzzinit, GTK 4 service manager for dinit
+                               (built, not on any ISO yet)
 pkg/h77-welcome/               dialog(1) TUI welcome/installer helper,
                                autostarted by h77-sway-dots' sway config
                                (or h77-niri-dots' niri config)
@@ -207,14 +219,16 @@ Either way, then:
 ```sh
 doas ./iso/mklive-d77.sh        # sway; needs root, for mount(8)
 doas ./iso/mklive-d77.sh niri   # niri variant
+doas ./iso/mklive-d77.sh spitfire   # spitfire variant
 ```
 
 ### From any host (rootful container)
 
 ```
-./build.sh          # packages once, then BOTH ISOs (same as ./build.sh all)
+./build.sh          # packages once, then all three ISOs (same as ./build.sh all)
 ./build.sh sway     # packages + sway ISO only -> iso/hybrid-d77-live-*-sway.iso
 ./build.sh niri     # packages + niri ISO only -> iso/hybrid-d77-live-*-niri.iso
+./build.sh spitfire # packages + spitfire ISO only -> iso/hybrid-d77-live-*-spitfire.iso
 ```
 
 The packages are only built locally when they have to be: if the
@@ -235,7 +249,7 @@ sudo podman run --rm --privileged --security-opt label=disable \
 
 sudo podman build -t hybrid-d77-build -f container/Containerfile .
 sudo podman run --rm --privileged --security-opt label=disable \
-    -e VARIANT=sway -v "$PWD:/src" -w /src hybrid-d77-build   # or VARIANT=niri
+    -e VARIANT=sway -v "$PWD:/src" -w /src hybrid-d77-build   # or VARIANT=niri / spitfire
 ```
 
 Or skip the `cbuild` step entirely and pull the latest packages

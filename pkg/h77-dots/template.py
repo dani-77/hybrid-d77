@@ -176,7 +176,7 @@
 # image's /etc/skel, which the live user and both installers start from.
 pkgname = "h77-dots"
 pkgver = "0.1.0"
-pkgrel = 4
+pkgrel = 5
 build_style = "meta"
 pkgdesc = "General app dotfiles for hybrid-d77"
 license = "custom:meta"

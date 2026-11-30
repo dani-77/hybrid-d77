@@ -17,8 +17,9 @@ CPORTS=/home/builder/cports
 # and this loop builds strictly in this order below -- untested
 # whether cbuild resolves in-category build order on its own, so this
 # doesn't rely on it. utumno + qsd77 before h77-niri-dots for the same
-# reason (it depends on both).
-H77_PKGS="h77-dots h77-welcome h77-sway-dots quickshell-h77 matugen utumno qsd77 h77-niri-dots h77-installer h77-install-scripts mocinha h77-mocinha"
+# reason (it depends on both), and amorphis, qsd77, quickshell-h77 and
+# matugen before pmmac, and pmmac and spitfire before h77-spitfire-dots.
+H77_PKGS="h77-dots h77-welcome h77-sway-dots quickshell-h77 matugen utumno qsd77 h77-niri-dots amorphis pmmac spitfire h77-spitfire-dots guzzinit h77-installer h77-install-scripts mocinha h77-mocinha"
 
 # cports master by default. New cbuild lints land there without notice
 # and can break a build with no change on our side; CPORTS_REF=<commit>
@@ -40,15 +41,28 @@ for p in $H77_PKGS; do
 	rm -rf "$CPORTS/hybrid/$p"
 	cp -a "/src/pkg/$p" "$CPORTS/hybrid/$p"
 done
-# cbuild only looks up dependency templates in a package's own category
-# plus whatever that category's `.parent` symlink chain points at
-# (src/cbuild/core/template.py, source_repositories; cports' own
-# user/.parent -> ../main). hybrid/ had none, so every dependency
-# outside hybrid/ was "unresolved" -- the real cause behind the old
-# "template 'bash' cannot be resolved" workarounds, and what failed
-# qsd77's hostmakedepends on go (2026-09-25). Chaining to user (and
-# through it, main) fixes that.
-ln -sfn ../user "$CPORTS/hybrid/.parent"
+# cbuild only resolves dependency templates in a package's own category
+# and the categories it depends on. Since cports 8f10ae791 (2026-11-27,
+# "cbuild: retire .parent symlinks for categories") a category exists
+# only through a main/chimera-repo-<category> template, and its depends
+# on other chimera-repo-* packages give the categories it can resolve
+# from. That isn't transitive (user's own main doesn't carry over), so
+# both are listed; before, it was a <category>/.parent symlink. Without it cbuild stops at once ("missing
+# repository template for 'hybrid'"), and with no chain to user/main
+# every dependency outside hybrid/ is unresolved (the old "template
+# 'bash' cannot be resolved"). cbuild only reads this template, it never
+# builds it.
+mkdir -p "$CPORTS/main/chimera-repo-hybrid"
+cat > "$CPORTS/main/chimera-repo-hybrid/template.py" <<'EOF'
+pkgname = "chimera-repo-hybrid"
+pkgver = "0.1"
+pkgrel = 0
+build_style = "meta"
+depends = ["chimera-repo-main", "chimera-repo-user"]
+pkgdesc = "hybrid-d77 package category"
+license = "custom:meta"
+url = "https://github.com/dani-77/hybrid-d77"
+EOF
 
 cd "$CPORTS"
 

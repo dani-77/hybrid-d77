@@ -244,6 +244,16 @@ if [ -d "${ROOT_DIR}/usr/share/hybrid-d77/skel" ]; then
         || die "failed to copy the hybrid-d77 skel"
 fi
 
+# hybrid-d77: amorphis and pmMac's lock screen read /etc/pam.d/amorphis
+# and nothing else (amorphis checks that exact path, pmMac's PamContext
+# uses configDirectory /etc/pam.d), but cports' lint puts a package's PAM
+# policy in /usr/lib/pam.d. Same admin step as the skel: copy it to /etc.
+if [ -f "${ROOT_DIR}/usr/lib/pam.d/amorphis" ]; then
+    mkdir -p "${ROOT_DIR}/etc/pam.d" || die "failed to create /etc/pam.d"
+    cp -p "${ROOT_DIR}/usr/lib/pam.d/amorphis" "${ROOT_DIR}/etc/pam.d/amorphis" \
+        || die "failed to copy the amorphis PAM policy"
+fi
+
 # determine kernel version
 if [ -z "$KERNVER" ]; then
     for f in "${ROOT_DIR}/boot/"vmlinu[xz]-*; do

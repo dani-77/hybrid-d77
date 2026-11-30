@@ -12,7 +12,7 @@
 # local repo is just another -r entry alongside the two real
 # repo.chimera-linux.org ones.
 #
-# Usage: iso/mklive-d77.sh [sway|niri] [extra mklive.sh args...]
+# Usage: iso/mklive-d77.sh [sway|niri|spitfire] [extra mklive.sh args...]
 # (variant defaults to sway). The ISO is named
 # hybrid-d77-live-ARCH-YYYYMMDD-VARIANT.iso, same scheme as d77void's
 # own d77void-live-ARCH-DATE-VARIANT.iso, via mklive.sh's own -o
@@ -20,7 +20,7 @@
 set -e
 VARIANT=sway
 case "${1:-}" in
-	sway|niri) VARIANT="$1"; shift ;;
+	sway|niri|spitfire) VARIANT="$1"; shift ;;
 esac
 SELF_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "$SELF_DIR/.." && pwd)"

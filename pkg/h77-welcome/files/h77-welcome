@@ -22,9 +22,12 @@ set -eu
 
 AUTOSTART_FILE="$HOME/.config/sway/autostart.d/h77-welcome.conf"
 # niri variant's equivalent (h77-niri-dots): niri has no glob include,
-# so its config.kdl checks for this marker file instead. Only one of
-# the two ever exists on a given system; removing both is harmless.
+# so its config.kdl checks for this marker file instead.
 NIRI_AUTOSTART_FILE="$HOME/.config/niri/h77-welcome.autostart"
+# spitfire variant's marker (h77-spitfire-dots), checked the same way by
+# its config.lua's autostart. Only one of the three ever exists on a
+# given system; removing all of them is harmless.
+SPITFIRE_AUTOSTART_FILE="$HOME/.config/spitfire/h77-welcome.autostart"
 README="$HOME/README.md"
 
 # chimera-bootstrap's own local-source install (see /etc/h77/
@@ -72,7 +75,7 @@ run_update() {
 }
 
 dont_show_again() {
-	rm -f "$AUTOSTART_FILE" "$NIRI_AUTOSTART_FILE"
+	rm -f "$AUTOSTART_FILE" "$NIRI_AUTOSTART_FILE" "$SPITFIRE_AUTOSTART_FILE"
 	dialog --backtitle "hybrid-d77" --title "hybrid-d77" --msgbox \
 		"Won't open automatically at login anymore. Run h77-welcome by hand any time you want it back." \
 		8 60

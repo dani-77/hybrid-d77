@@ -37,7 +37,7 @@
 # skel/.config/sway/{config,autostart.d/h77-welcome.conf}.
 pkgname = "h77-welcome"
 pkgver = "0.1.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "meta"
 pkgdesc = "Welcome/installer helper for hybrid-d77"
 license = "custom:meta"

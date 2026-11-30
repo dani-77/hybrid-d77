@@ -1,0 +1,8 @@
+# PAM policy for Amorphis and pmMac's lock screen on hybrid-d77.
+# Self-contained on purpose: pmMac locks through Quickshell's PamContext
+# with configDirectory /etc/pam.d, and with a fixed config directory
+# linux-pam resolves `include` only inside it. Chimera keeps system-auth
+# in /usr/lib/pam.d, so an `include system-auth` here would refuse every
+# password and the lock could never be opened.
+auth required pam_unix.so
+account required pam_unix.so

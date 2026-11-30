@@ -2,7 +2,7 @@
 # hybrid-d77 :: ONE command, whole pipeline. Runs both containers in
 # the right order and produces a ready-to-write ISO under iso/.
 #
-#   ./build.sh [all|sway|niri]  (default: all)
+#   ./build.sh [all|sway|niri|spitfire]  (default: all)
 #   PKGS=auto|fetch|local ./build.sh ...  (default: auto)
 #
 # "all" builds the packages ONCE, then both ISOs back to back -- the
@@ -36,9 +36,9 @@ set -eu
 cd "$(dirname "$0")"
 
 case "${1:-all}" in
-	all) VARIANTS="sway niri" ;;
-	sway|niri) VARIANTS="$1" ;;
-	*) echo "usage: $0 [all|sway|niri]" >&2; exit 1 ;;
+	all) VARIANTS="sway niri spitfire" ;;
+	sway|niri|spitfire) VARIANTS="$1" ;;
+	*) echo "usage: $0 [all|sway|niri|spitfire]" >&2; exit 1 ;;
 esac
 
 if [ -n "${ENGINE:-}" ]; then :
