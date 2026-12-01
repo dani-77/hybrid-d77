@@ -33,10 +33,12 @@ fi
 
 readonly BASE_PKGS="base-full base-live ${KERNEL_PKGS} ${EXTRA_PKGS}"
 
-# hybrid-d77: everything both of our own variants (sway, niri) share --
+# hybrid-d77: everything all of our own variants (sway, niri, spitfire) share --
 # split out of the sway list 2026-09-25 when the niri variant was
 # added, so the two can't silently drift apart. The per-package
 # reasoning still lives in the sway case's own comment block below.
+# guzzinit (2026-12-01): the user's own GTK 4 service manager for
+# dinit (pkg/guzzinit), on all three variants.
 readonly H77_COMMON_PKGS="foot brightnessctl grim slurp wl-clipboard \
 fuzzel fonts-hack-ttf fonts-nerd-hack fonts-font-awesome-otf bash \
 curl wget2 jq firefox thunderbird \
@@ -57,7 +59,7 @@ git clang gmake tree-sitter-cli \
 chimera-repo-user \
 dialog \
 h77-dots h77-installer h77-install-scripts h77-welcome \
-mocinha h77-mocinha"
+mocinha h77-mocinha guzzinit"
 
 case "$IMAGE" in
     minimal)
@@ -265,13 +267,13 @@ h77-niri-dots"
         # is in H77_COMMON_PKGS), wlr for screenshots and screen sharing,
         # gnome-keyring for secrets. xwayland-satellite runs X11 apps
         # (also spitfire's own depends=). swayidle: idle and before-sleep
-        # lock through pmMac (`pmmac lock`). alacritty: the terminal, as
-        # on d77void's pmmac (user's pick). No swaync: pmMac shows the
+        # lock through pmMac (`pmmac lock`). The terminal is foot, as on
+        # the other variants (in H77_COMMON_PKGS). No swaync: pmMac shows the
         # notifications itself. No ollama: not in cports, so pmMac's
         # assistant stays off.
         PKGS="${BASE_PKGS} ${H77_COMMON_PKGS} \
 spitfire xwayland-satellite xdg-desktop-portal-wlr gnome-keyring swayidle \
-alacritty quickshell-h77 qsd77 pmmac amorphis awww matugen qt6-qtmultimedia \
+quickshell-h77 qsd77 pmmac amorphis awww matugen qt6-qtmultimedia \
 upower wlsunset \
 h77-spitfire-dots"
         ;;

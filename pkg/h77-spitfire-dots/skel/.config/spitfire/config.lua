@@ -16,7 +16,7 @@ spitfire.focus_follows_mouse = false
 spitfire.environment = {
   QT_QPA_PLATFORM = "wayland;xcb",
   ELECTRON_OZONE_PLATFORM_HINT = "auto",
-  TERMINAL = "alacritty",
+  TERMINAL = "foot",
 }
 
 spitfire.anim = { enabled = true, duration = 200 }
@@ -26,9 +26,9 @@ spitfire.anim = { enabled = true, duration = 200 }
 spitfire.layout.default = "paper"
 
 -- Applications
-spitfire.bind("Mod4", "t", function() spitfire.spawn("alacritty") end, "Open a terminal")
-spitfire.bind("Mod4", "Return", function() spitfire.spawn("alacritty") end)
-spitfire.bind("Ctrl+Alt", "Delete", function() spitfire.spawn("alacritty -e htop") end)
+spitfire.bind("Mod4", "t", function() spitfire.spawn("foot") end, "Open a terminal")
+spitfire.bind("Mod4", "Return", function() spitfire.spawn("foot") end)
+spitfire.bind("Ctrl+Alt", "Delete", function() spitfire.spawn("foot htop") end)
 
 -- pmMac panels (the Mod+Ctrl variants come from spitfire-pmmac.lua)
 spitfire.bind("Mod4", "space", function() spitfire.spawn("qsd77 launcher -c pmmac") end, "Search")
@@ -118,7 +118,7 @@ spitfire.autostart({
   "xdg-user-dirs-gtk-update",
   -- h77-welcome at each login while this marker file exists; its
   -- "Don't show this again" deletes it.
-  "[ -e ~/.config/spitfire/h77-welcome.autostart ] && exec alacritty --class h77-welcome -e h77-welcome",
+  "[ -e ~/.config/spitfire/h77-welcome.autostart ] && exec foot -a h77-welcome -e h77-welcome",
   -- Lock with pmMac's lock screen after 10 minutes idle and before suspend.
   "swayidle -w timeout 600 'pmmac lock' before-sleep 'pmmac lock'",
 })

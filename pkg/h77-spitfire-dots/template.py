@@ -16,13 +16,13 @@
 # packages; mklive.sh copies it into the image's /etc/skel. pmMac's
 # wallpaper state points at /usr/share/backgrounds/hybrid-d77-pmmac.jpg
 # (wall_macos2.jpg), installed here outside the skel, as d77void does.
-# The dock's pinned apps start as pmMac Files, Firefox and Alacritty:
+# The dock's pinned apps start as pmMac Files, Firefox and foot:
 # pmMac's Settings.qml pins librewolf.desktop, which isn't in this image,
 # and a dock-pins.json in its state dir (~/.local/state/pmmac, from the
 # shell's StateDir pragma) takes precedence over Settings.qml.
 pkgname = "h77-spitfire-dots"
 pkgver = "0.1.0"
-pkgrel = 1
+pkgrel = 2
 build_style = "meta"
 depends = ["h77-dots", "h77-welcome", "pmmac", "spitfire"]
 pkgdesc = "Spitfire session dotfiles for hybrid-d77"

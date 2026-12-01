@@ -22,7 +22,7 @@ only the session differs:
 | Lock / power menu | swaylock / fuzzel-power-menu | Utumno | pmMac ([amorphis](https://github.com/dani-77/amorphis) PAM policy) / pmMac |
 | Notifications | swaync | swaync (`Super+N`) | pmMac |
 | Idle auto-lock | swayidle + swaylock | swayidle + Utumno lock | swayidle + pmMac lock |
-| Terminal | foot | foot | Alacritty |
+| Terminal | foot | foot | foot |
 | Wallpaper | `output * bg` | Utumno's picker (`~/Wallpaper`) + swaybg | pmMac's picker (`~/Wallpaper`) + awww |
 | Session dotfiles | `pkg/h77-sway-dots` | `pkg/h77-niri-dots` | `pkg/h77-spitfire-dots` |
 | ISO | `hybrid-d77-live-x86_64-DATE-sway.iso` | `hybrid-d77-live-x86_64-DATE-niri.iso` | `hybrid-d77-live-x86_64-DATE-spitfire.iso` |
@@ -149,8 +149,8 @@ pkg/amorphis/                  amorphis screen locker; ships the PAM policy
                                copies it to /etc/pam.d)
 pkg/h77-spitfire-dots/         spitfire config.lua (pmMac), .profile,
                                README.md, wallpapers, dock pins
-pkg/guzzinit/                  Guzzinit, GTK 4 service manager for dinit
-                               (built, not on any ISO yet)
+pkg/guzzinit/                  Guzzinit, GTK 4 service manager for dinit,
+                               on all three ISOs
 pkg/h77-welcome/               dialog(1) TUI welcome/installer helper,
                                autostarted by h77-sway-dots' sway config
                                (or h77-niri-dots' niri config, or

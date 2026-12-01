@@ -20,7 +20,7 @@ hybrid-d77 packages" below.
 
 ## Keybinds
 
-super + t or super + return -> terminal (Alacritty)
+super + t or super + return -> terminal (foot)
 
 super + space or super + ctrl + space -> application search
 
