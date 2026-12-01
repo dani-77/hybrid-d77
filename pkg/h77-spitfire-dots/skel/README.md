@@ -46,12 +46,14 @@ super + shift + left/right (or h/l) -> move the window back/forward
 
 alt + tab -> next window
 
-super + f -> one window at a time (monocle)
+super + f -> maximize the column, and back (paper layout)
 
 super + w or super + shift + space -> cycle layouts (tile, fibonacci, monocle,
 paper, floating)
 
 super + ctrl + t / super + ctrl + f -> tile / fibonacci layout
+
+super + ctrl + m -> monocle layout (one window at a time)
 
 super + shift + t -> floating layout
 

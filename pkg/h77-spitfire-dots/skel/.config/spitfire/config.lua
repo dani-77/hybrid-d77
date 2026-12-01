@@ -62,7 +62,12 @@ spitfire.bind("Alt+Shift", "Tab", function() spitfire.window.focus_prev() end)
 
 -- Layouts: paper (scrolling, the default), tile (master and stack),
 -- fibonacci, monocle, floating.
-spitfire.bind("Mod4", "f", function() spitfire.layout.set("monocle") end, "Monocle layout")
+-- Mod+F maximizes the focused column of the paper layout and puts it back
+-- (spitfire 0.10.1+), as on Niri. It used to switch the whole workspace to
+-- monocle, which then stayed there; monocle is on Mod+Ctrl+M now, next to
+-- the other layouts, and in Mod+W's cycle.
+spitfire.bind("Mod4", "f", function() spitfire.window.maximize_column() end, "Maximize the column (paper layout)")
+spitfire.bind("Mod4+Ctrl", "m", function() spitfire.layout.set("monocle") end, "Monocle layout")
 spitfire.bind("Mod4", "w", function() spitfire.layout.cycle() end, "Next layout")
 spitfire.bind("Mod4+Ctrl", "t", function() spitfire.layout.set("tile") end, "Tile layout")
 spitfire.bind("Mod4+Ctrl", "f", function() spitfire.layout.set("fibonacci") end, "Fibonacci layout")

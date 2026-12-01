@@ -22,7 +22,7 @@
 # shell's StateDir pragma) takes precedence over Settings.qml.
 pkgname = "h77-spitfire-dots"
 pkgver = "0.1.0"
-pkgrel = 0
+pkgrel = 1
 build_style = "meta"
 depends = ["h77-dots", "h77-welcome", "pmmac", "spitfire"]
 pkgdesc = "Spitfire session dotfiles for hybrid-d77"

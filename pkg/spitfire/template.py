@@ -14,7 +14,7 @@
 # declared like niri's, but from libglvnd, which replaced mesa-egl-libs
 # (niri's template still names the old package).
 pkgname = "spitfire"
-pkgver = "0.10.0"
+pkgver = "0.10.1"
 pkgrel = 0
 build_style = "cargo"
 make_build_args = ["--features", "udev,xwayland"]
@@ -36,7 +36,7 @@ pkgdesc = "Tiling Wayland compositor with a live-reloadable Lua config"
 license = "MIT"
 url = "https://github.com/dani-77/spitfire"
 source = f"{url}/archive/refs/tags/v{pkgver}.tar.gz"
-sha256 = "90a0ebb72398f7ca6507cfb2f58ec216cfc31654b0b663f4d077d8390d0f7ba6"
+sha256 = "695eb681335058719967543014f027807afb47988e38d0f1c8e5dec5818f2d71"
 
 
 def install(self):
