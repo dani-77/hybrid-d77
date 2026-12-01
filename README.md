@@ -4,32 +4,36 @@
 
 <h1 align="center">hybrid-d77</h1>
 
-<p align="center">Chimera Linux · <b>Sway</b> + Waybar or <b>niri</b> + Utumno · <b>dinit</b> — live ISO + installer.</p>
+<p align="center">Chimera Linux · <b>Sway</b> + Waybar, <b>niri</b> + Utumno or <b>spitfire</b> + pmMac · <b>dinit</b> — live ISO + installer.</p>
 
 ---
 
 ## Variants
 
-Two ISOs from the same tree, same base (Chimera, dinit, no greeter,
+Three ISOs from the same tree, same base (Chimera, dinit, no greeter,
 `h77-installer`, `h77-welcome`, `h77-update`, the same app set) --
 only the session differs:
 
-| | `sway` (default) | `niri` |
-|---|---|---|
-| Compositor | Sway | niri (scrollable tiling) |
-| Bar | Waybar | [Utumno](https://github.com/dani-77/utumno) (Quickshell) |
-| Launcher | wmenu / fuzzel | Utumno |
-| Lock / power menu | swaylock / fuzzel-power-menu | Utumno |
-| Notifications | swaync | swaync (`Super+N`) |
-| Idle auto-lock | swayidle + swaylock | swayidle + Utumno lock |
-| Wallpaper | `output * bg` | Utumno's picker (`~/Wallpaper`) + swaybg |
-| Session dotfiles | `pkg/h77-sway-dots` | `pkg/h77-niri-dots` |
-| ISO | `hybrid-d77-live-x86_64-DATE-sway.iso` | `hybrid-d77-live-x86_64-DATE-niri.iso` |
+| | `sway` (default) | `niri` | `spitfire` |
+|---|---|---|---|
+| Compositor | Sway | niri (scrollable tiling) | [spitfire](https://github.com/dani-77/spitfire) (tiling, paper layout by default, Lua config) |
+| Shell / bar | Waybar | [Utumno](https://github.com/dani-77/utumno) (Quickshell) | [pmMac](https://github.com/d77void/pmMac) (Quickshell: dock, top bar, control center) |
+| Launcher | wmenu / fuzzel | Utumno | pmMac |
+| Lock / power menu | swaylock / fuzzel-power-menu | Utumno | pmMac ([amorphis](https://github.com/dani-77/amorphis) PAM policy) / pmMac |
+| Notifications | swaync | swaync (`Super+N`) | pmMac |
+| Idle auto-lock | swayidle + swaylock | swayidle + Utumno lock | swayidle + pmMac lock |
+| Terminal | foot | foot | Alacritty |
+| Wallpaper | `output * bg` | Utumno's picker (`~/Wallpaper`) + swaybg | pmMac's picker (`~/Wallpaper`) + awww |
+| Session dotfiles | `pkg/h77-sway-dots` | `pkg/h77-niri-dots` | `pkg/h77-spitfire-dots` |
+| ISO | `hybrid-d77-live-x86_64-DATE-sway.iso` | `hybrid-d77-live-x86_64-DATE-niri.iso` | `hybrid-d77-live-x86_64-DATE-spitfire.iso` |
 
 On niri, Utumno is driven by keybinds through
 [qsd77](https://github.com/dani-77/qsd77) (`qsd77 launcher -c utumno`,
-...); keybinds are listed in `~/README.md` on either variant, shown
-by h77-welcome's "About" item.
+...), and on spitfire pmMac the same way (`qsd77 launcher -c pmmac`,
+...). Keybinds are listed in `~/README.md` on every variant, shown by
+h77-welcome's "About" item. The spitfire variant is d77void's pmMac
+edition brought over to Chimera; pmMac's assistant needs Ollama, which
+Chimera doesn't package, so it stays off.
 
 Both the live system and the installation identify themselves through
 `/etc/os-release` as **hybrid-d77**, with Chimera retained in `ID_LIKE`
@@ -62,6 +66,12 @@ for base compatibility. The matching project logo is installed as the
   (Quickshell) as the whole shell -- bar, launcher, lock screen, power
   menu, wallpaper picker, OSD -- driven through
   [qsd77](https://github.com/dani-77/qsd77). Both are packaged here too.
+- A third variant, **spitfire**, is all the author's own work on top of
+  Chimera: [spitfire](https://github.com/dani-77/spitfire), a Smithay
+  compositor configured in Lua, with [pmMac](https://github.com/d77void/pmMac)
+  as the shell and [amorphis](https://github.com/dani-77/amorphis)'s PAM
+  policy behind its lock screen -- d77void's pmMac edition, adapted.
+  All three are packaged here too.
 - No greeter/display-manager, even though `greetd` is packaged — Void's
   and Chimera's own convention: a plain `getty` `login:` prompt, with
   `/etc/issue` documenting the credentials, straight into Sway (or niri) via
@@ -143,7 +153,8 @@ pkg/guzzinit/                  Guzzinit, GTK 4 service manager for dinit
                                (built, not on any ISO yet)
 pkg/h77-welcome/               dialog(1) TUI welcome/installer helper,
                                autostarted by h77-sway-dots' sway config
-                               (or h77-niri-dots' niri config)
+                               (or h77-niri-dots' niri config, or
+                               h77-spitfire-dots' config.lua)
                                (until its own "Don't show this again"),
                                offering Install (h77-installer) and Update
                                (h77-update) from one menu -- this project's
@@ -277,7 +288,11 @@ reboot into a working Sway/Waybar
 desktop -- that's the sway variant. The niri variant (2026-09-25) is
 newer: all its packages build and install cleanly, its niri config
 passes `niri validate` on the real niri 26.04, and its ISO builds
-end to end, but it hasn't been booted on real hardware yet. See
+end to end, but it hasn't been booted on real hardware yet. The
+spitfire variant (2026-11-30) is the newest: its packages (spitfire,
+pmMac, amorphis) build and its ISO builds; the lock screen's PAM policy
+was checked in a Chimera container, but the ISO hasn't been booted on
+real hardware yet either. See
 `docs/NOTES.md` for the full field notes, what's still open
 (network-source installs, a couple of services worth double-checking),
 and the reasoning behind every design call, including a few real bugs
