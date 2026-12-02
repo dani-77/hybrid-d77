@@ -74,10 +74,21 @@ for base compatibility. The matching project logo is installed as the
   All three are packaged here too.
 - No greeter/display-manager, even though `greetd` is packaged — Void's
   and Chimera's own convention: a plain `getty` `login:` prompt, with
-  `/etc/issue` documenting the credentials, straight into Sway (or niri) via
-  `.profile` once logged in. `anon`/`chimera` + `root`/`chimera` are left
+  `/etc/issue` documenting the credentials, straight into Sway (or niri,
+  or spitfire through `spitfire-session`) via `.profile` once logged in. `anon`/`chimera` + `root`/`chimera` are left
   as Chimera's own default, same pattern as Void's `anon`/`voidlinux` —
   no custom user-creation logic.
+- No systemd also means nothing hands the display to the session D-Bus
+  (dinit's `dbus-daemon.user` starts before the compositor), so
+  D-Bus-activated portal backends died with "cannot open display" and
+  file-chooser dialogs silently never opened. The sway and niri configs
+  now run `dbus-update-activation-environment` first thing (2026-11-17);
+  installs made before that need it added by hand, see
+  `docs/fix-portais-dbus.md`. spitfire's `spitfire-session` starts its own
+  bus through `dbus-run-session`.
+- [Guzzinit](https://github.com/dani-77/guzzinit), the author's GTK 4
+  service manager for dinit, is on all three ISOs (2026-12-01) as a
+  graphical companion to `dinitctl`.
 
 ## Layout
 
@@ -85,8 +96,9 @@ for base compatibility. The matching project logo is installed as the
 vendor/chimera-live/          vendored fork of chimera-linux/chimera-live
                                (mklive.sh/mklive-image.sh, the mkimage.sh
                                equivalent) -- GPLv3 as a whole, see its own
-                               COPYING.md. Patched with "sway" and "niri"
-                               cases (sharing one common package list) in
+                               COPYING.md. Patched with "sway", "niri" and
+                               "spitfire" cases (sharing one common package
+                               list, H77_COMMON_PKGS) in
                                mklive-image.sh (every package name verified
                                against the real repo, main + user tiers)
                                and a live-user group fix in initramfs-tools/
@@ -122,14 +134,19 @@ pkg/h77-sway-dots/             sway/swaylock/swaync/waybar dotfiles
                                keybinds, shown by h77-welcome's "About" item)
 pkg/h77-niri-dots/             niri config (skel) for the niri
                                variant: Utumno autostart, qsd77 keybinds,
-                               own .profile + README.md; depends =
+                               own .profile + README.md, and a
+                               ~/.config/xdg-desktop-portal/niri-portals.conf
+                               sending FileChooser to -gtk (portal-gnome
+                               wants Nautilus); depends =
                                ["h77-dots", "h77-welcome", "qsd77", "utumno"]
                                The three *-dots packages install their skel
                                to /usr/share/hybrid-d77/skel (cports forbids
                                /etc/skel); mklive.sh copies it into the
                                image's /etc/skel.
 pkg/utumno/                    Utumno (Quickshell shell), from its own
-                               tagged release, to /usr/share/quickshell/utumno
+                               tagged release, to /usr/share/quickshell/utumno;
+                               depends on eww + atop for its CPU/RAM system
+                               monitor (0.4.0+)
 pkg/quickshell-h77/            cports' own quickshell template with the
                                Hyprland QML module turned back ON (cports
                                and Void both build it OFF, and Utumno's bar
@@ -186,7 +203,8 @@ pkg/h77-mocinha/               Mocinha's manifest for this live
                                fetch/pin the release asset instead of
                                rebuilding from source every time
 iso/mklive-d77.sh              wrapper around vendor/chimera-live/mklive.sh,
-                               builds the "sway" (default) or "niri" variant
+                               builds the "sway" (default), "niri" or
+                               "spitfire" variant
                                (main + user repos, plus this project's own
                                local package repo) as
                                iso/hybrid-d77-live-ARCH-DATE-VARIANT.iso
@@ -204,7 +222,8 @@ docs/NOTES.md                  field notes -- read before touching the build
 ## Build
 
 Two containers, in order: `cbuild` builds every `pkg/*` (the `h77-*`
-packages, plus `utumno` and `qsd77`) into real `.apk`
+packages, plus `quickshell-h77`, `utumno`, `qsd77`, `matugen`,
+`spitfire`, `pmmac`, `amorphis`, `guzzinit` and `mocinha`) into real `.apk`
 files (cbuild itself refuses to run as root); the ISO container then
 consumes those and runs `mklive.sh` (needs root, for `mount(8)`).
 
@@ -292,11 +311,20 @@ end to end, but it hasn't been booted on real hardware yet. The
 spitfire variant (2026-11-30) is the newest: its packages (spitfire,
 pmMac, amorphis) build and its ISO builds; the lock screen's PAM policy
 was checked in a Chimera container, but the ISO hasn't been booted on
-real hardware yet either. See
+real hardware yet either. Utumno 0.5.0's dashboard reads disk usage
+with GNU `df --output=pcent`, which chimerautils' `df` lacks, so that
+widget stays empty on hybrid-d77 for now. See
 `docs/NOTES.md` for the full field notes, what's still open
 (network-source installs, a couple of services worth double-checking),
 and the reasoning behind every design call, including a few real bugs
 found and fixed via actual hardware testing along the way.
+
+## Documentation
+
+User documentation -- what each variant brings, its keys, where to
+change things, installing and updating -- is the wiki at
+<https://hybrid-d77.sourceforge.io/wiki/>, also copied to
+<https://sourceforge.net/p/hybrid-d77/wiki/>.
 
 ## Reference / inspiration
 
@@ -315,6 +343,11 @@ found and fixed via actual hardware testing along the way.
   (`pkg/utumno`, `pkg/qsd77`); their niri config is adapted from a
   working niri + quickshell-d77 setup (quickshell-d77 is now archived;
   Utumno superseded it).
+- [spitfire](https://github.com/dani-77/spitfire) (a [Smithay](https://github.com/Smithay/smithay)
+  compositor), [pmMac](https://github.com/d77void/pmMac) and
+  [amorphis](https://github.com/dani-77/amorphis) -- the spitfire
+  variant, adapted from d77void's pmMac edition (`pkg/spitfire`,
+  `pkg/pmmac`, `pkg/amorphis`, `pkg/h77-spitfire-dots`).
 - [void-mklive](https://github.com/void-linux/void-mklive) — `void-installer`'s
   own real architecture was the reference point for several patches: its
   Groups/Services checklists (things upstream chimera-installer doesn't
@@ -326,8 +359,10 @@ found and fixed via actual hardware testing along the way.
 ## License
 
 This project's own original work (`pkg/*`, `container/`, `iso/`,
-docs) is [MIT](LICENSE); Utumno and qsd77 themselves (fetched from
-their own repos at build time, not vendored) are MIT too. The vendored subtrees under `vendor/` keep
+docs) is [MIT](LICENSE). The packaged programs are fetched from their
+own repos at build time, not vendored: Utumno, qsd77, spitfire,
+amorphis, Guzzinit and Mocinha are MIT, pmMac is MIT and GPL-3.0
+(its WhiteSur-based icon theme), matugen is GPL-2.0. The vendored subtrees under `vendor/` keep
 their own upstream licenses in full — GPLv3 for `chimera-live`,
 BSD-2-Clause for `chimera-install-scripts` — see each one's own
 `COPYING.md`.
