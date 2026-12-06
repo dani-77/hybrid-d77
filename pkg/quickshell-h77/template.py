@@ -23,7 +23,7 @@
 # #include <vector> that LLVM 23's libc++ no longer pulls in).
 pkgname = "quickshell-h77"
 pkgver = "0.3.2"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = [
     "-DDISTRIBUTOR=Chimera Linux",
@@ -68,7 +68,5 @@ source = (
 )
 sha256 = "f14115a73c9fff6aa6399f924b632e88c3ce2cead2657f814a7825341f35baad"
 options = ["!cross"]
-
-
-def post_install(self):
-    self.install_license("LICENSE")
+# No install_license: LGPL-3.0-only is a standard SPDX license, which
+# cbuild's lint refuses to see installed again.
