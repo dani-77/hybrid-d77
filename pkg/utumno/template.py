@@ -25,6 +25,12 @@
 # link, see container/cbuild-entrypoint.sh) is fixed since 2026-09-25,
 # so declaring them here would now work too.
 #
+# bin/utumno (0.5.1 on) becomes /usr/bin/utumno with its share dir
+# filled in, as the Makefile does; only its `utumno greeter` subcommand
+# exists so far (greetd + dwl), which hybrid-d77 doesn't use, so neither
+# is a dependency. bin/ itself stays out of /usr/share, as the Makefile
+# leaves it out too.
+#
 # eww + atop (0.4.0 on): clicking CPU or RAM on the bar opens an eww
 # system monitor (monitor/d77-monitor, with its eww.yuck/eww.scss next to
 # it, so no eww config needs installing). Its data comes from dgop, which
@@ -32,23 +38,27 @@
 # Both are in cports' user tier and are declared here, not only in the
 # ISO package set, so h77-update pulls them in on installed systems too.
 pkgname = "utumno"
-pkgver = "0.5.0"
+pkgver = "0.5.2"
 pkgrel = 0
 depends = ["quickshell-h77", "eww", "atop"]
 pkgdesc = "Minimal Quickshell desktop shell for Wayland compositors"
 license = "MIT"
 url = "https://github.com/dani-77/utumno"
 source = f"{url}/archive/refs/tags/{pkgver}.tar.gz"
-sha256 = "6dc986f59cf257e5813d876557916a6989e82ea3ec0585b3538d76655e94f107"
+sha256 = "36286cbc7dd5aaa25c046f5a422502ef282a40b0174a9225ff4a3842e4f39e13"
 
 
 def install(self):
     self.install_dir("usr/share/quickshell/utumno")
     for f in self.cwd.iterdir():
-        if f.name in [".git", ".gitignore", ".claude", "Makefile", "void"]:
+        if f.name in [".git", ".gitignore", ".claude", "Makefile", "void", "bin"]:
             continue
         if f.is_dir():
             self.install_files(f, "usr/share/quickshell/utumno")
         else:
             self.install_file(f, "usr/share/quickshell/utumno")
+    _share = "/usr/share/quickshell/utumno"
+    cmd = (self.cwd / "bin/utumno").read_text().replace("@SHAREDIR@", _share)
+    (self.cwd / "utumno.cmd").write_text(cmd)
+    self.install_bin("utumno.cmd", name="utumno")
     self.install_license("LICENSE")
