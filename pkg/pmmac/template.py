@@ -20,7 +20,7 @@
 # icon-theme.cache it generates is dropped: gtk's trigger builds it on
 # the target.
 pkgname = "pmmac"
-pkgver = "0.4.2"
+pkgver = "0.5.1"
 pkgrel = 0
 hostmakedepends = [
     "bash",
@@ -59,7 +59,7 @@ source = [
     f"!https://codeload.github.com/vinceliuice/WhiteSur-icon-theme/tar.gz/{_whitesur_rev}>{_whitesur_archive}",
 ]
 sha256 = [
-    "58b06c82921f848a06b68fb16ac85e67864aff62b8d0226d3894b5a2f9e53f1c",
+    "ffd9085cdc5c3397b0b3d1384e995e163521428d7f2f2e97a9b40712c5eef090",
     "96661649071d8a9664b40d42abea75286175234473106156e9a4b25f54e6cb0c",
 ]
 
