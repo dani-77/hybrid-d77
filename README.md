@@ -229,7 +229,7 @@ device images (Pinebook Pro and friends), where there's no hybrid-d77
 ISO. As root, with network:
 
 ```sh
-curl -fsSLO https://raw.githubusercontent.com/dani-77/hybrid-d77/main/install.sh
+curl -fsSLO https://raw.githubusercontent.com/dani-77/hybrid-d77/master/install.sh
 doas sh install.sh sway        # or niri, or spitfire
 ```
 
