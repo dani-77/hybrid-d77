@@ -216,8 +216,35 @@ container/                     Containerfile + entrypoint (builds the ISO)
                                cports/cbuild) -- both via sudo podman, FROM
                                Chimera's own official container images
 build.sh                       one command, whole pipeline (see Build below)
+install.sh                     installs a variant on an existing Chimera
+                               system, x86_64 or aarch64 (see below)
 docs/NOTES.md                  field notes -- read before touching the build
 ```
+
+## On an existing Chimera install (x86_64, aarch64)
+
+No ISO needed: `install.sh` puts one of the three sessions on a Chimera
+system that's already installed, e.g. one of Chimera's own aarch64
+device images (Pinebook Pro and friends), where there's no hybrid-d77
+ISO. As root, with network:
+
+```sh
+curl -fsSLO https://raw.githubusercontent.com/dani-77/hybrid-d77/main/install.sh
+doas sh install.sh sway        # or niri, or spitfire
+```
+
+It installs the same packages as that variant's ISO (`--minimal`: the
+session without the application set), this project's own from the
+`h77-pkgs` release for the machine's architecture (`h77-pkgs` on
+x86_64, `h77-pkgs-aarch64` on aarch64, both built by CI), then does
+what the ISO build and `h77-installer` do: `/etc/os-release`,
+`/etc/skel`, amorphis' PAM policy, polkitd/networkmanager/seatd/rtkit/
+syslog-ng at boot and the network/storage/audio/video groups. The
+default home is copied into the user's home (the one who ran `doas`;
+`--user NAME` to pick another); a file already there that differs is
+kept as `<file>.h77-bak-<date>`. The kernel and bootloader are left
+alone. Reboot, log in on tty1 and the session starts. Updates later:
+`doas h77-update`. `sh install.sh --help` lists the options.
 
 ## Build
 
