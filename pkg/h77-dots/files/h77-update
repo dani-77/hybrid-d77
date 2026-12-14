@@ -26,7 +26,13 @@
 set -eu
 
 REPO="${HYBRID_D77_REPO:-dani-77/hybrid-d77}"
-TAG="${1:-h77-pkgs}"
+# One release per architecture (build-h77-pkgs.yml): x86_64 keeps the
+# original "h77-pkgs" tag, every other arch is "h77-pkgs-<arch>".
+ARCH=$(apk --print-arch)
+case "$ARCH" in
+	x86_64) TAG="${1:-h77-pkgs}" ;;
+	*) TAG="${1:-h77-pkgs-$ARCH}" ;;
+esac
 # Every package this project builds; only the ones actually installed
 # get upgraded (below) -- a sway install must never pull in the niri
 # variant's packages, or vice versa.
@@ -62,12 +68,12 @@ pubkey=$(find "$tmp" -maxdepth 1 -name '*.rsa.pub' | head -1)
 [ -n "$pubkey" ] || { echo "!! no *.rsa.pub in the release" >&2; exit 1; }
 
 # Same local-repo layout iso/mklive-d77.sh's own LOCAL_REPO already
-# uses ($project/cbuild-out/hybrid/x86_64/...) -- apk itself expects
+# uses ($project/cbuild-out/hybrid/<arch>/...) -- apk itself expects
 # <repository-root>/<arch>/{APKINDEX.tar.gz,*.apk}.
 repodir=/var/cache/h77-update/hybrid
 rm -rf "$repodir"
-mkdir -p "$repodir/x86_64"
-mv "$tmp"/*.apk "$tmp"/APKINDEX.tar.gz "$repodir/x86_64/"
+mkdir -p "$repodir/$ARCH"
+mv "$tmp"/*.apk "$tmp"/APKINDEX.tar.gz "$repodir/$ARCH/"
 
 mkdir -p /etc/apk/keys
 cp -f "$pubkey" "/etc/apk/keys/$(basename "$pubkey")"

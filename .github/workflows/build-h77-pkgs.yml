@@ -34,17 +34,36 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: build-h77-pkgs-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   build:
+    # One job per architecture, each publishing its own release:
+    # x86_64 keeps the "h77-pkgs" tag that iso/fetch-pkgs.sh, build.sh
+    # and installed systems' h77-update already read; aarch64 (issue #3,
+    # Chimera base on a Pinebook Pro) goes to "h77-pkgs-aarch64". Two
+    # releases rather than one: apk file names carry no architecture, so
+    # both sets can't sit flat in the same release. Each arch builds
+    # natively on its own runner (GitHub's arm64 runners), not cross:
+    # the same container and entrypoint, no cross toolchains to set up.
+    # fail-fast off: a package that won't build on aarch64 must not
+    # cancel the x86_64 build the ISOs depend on.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+            tag: h77-pkgs
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+            tag: h77-pkgs-aarch64
+    concurrency:
+      group: build-h77-pkgs-${{ matrix.arch }}-${{ github.ref }}
+      cancel-in-progress: false
     # Pinned: once ubuntu-latest moved to 26.04 (November 2026), apk's
     # trigger scripts inside cbuild's bwrap root failed with "execve:
     # Permission denied" while installing build dependencies; the same
     # build passes on 24.04 and on a local host.
-    runs-on: ubuntu-24.04
+    runs-on: ${{ matrix.runner }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -56,7 +75,7 @@ jobs:
       - name: Build the cbuild container image
         run: docker build -t hybrid-d77-cbuild -f container/cbuild.Containerfile .
 
-      - name: Build the h77-* packages (+ utumno, qsd77)
+      - name: Build the h77-* packages (+ utumno, qsd77), ${{ matrix.arch }}
         run: |
           # The container's "builder" user is a fixed uid 1000
           # (container/cbuild.Containerfile), chosen to match a local
@@ -86,14 +105,14 @@ jobs:
           # match, so cd into each real source dir instead of globbing
           # with the directory prefix baked into the recorded path.
           cd cbuild-out
-          (cd hybrid/x86_64 && sha256sum *.apk APKINDEX.tar.gz) > SHA256SUMS
+          (cd hybrid/${{ matrix.arch }} && sha256sum *.apk APKINDEX.tar.gz) > SHA256SUMS
           sha256sum *.pub >> SHA256SUMS
 
       - name: Publish release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          tag="h77-pkgs"
+          tag="${{ matrix.tag }}"
           # Retried, not guessed: two runs in a row (2026-09-13) failed
           # here on nothing but a transient GitHub API error -- HTTP 500
           # then HTTP 502 -- with the actual build already done and
@@ -116,11 +135,11 @@ jobs:
               gh release delete "$tag" --yes --cleanup-tag || true
             fi
             if gh release create "$tag" \
-              --title "hybrid-d77 packages (h77-*, utumno, qsd77)" \
-              --notes "Built by ${{ github.workflow }} from ${{ github.sha }}. Consumed by iso/fetch-pkgs.sh, not meant to be installed by hand." \
+              --title "hybrid-d77 packages, ${{ matrix.arch }} (h77-*, utumno, qsd77)" \
+              --notes "Built by ${{ github.workflow }} from ${{ github.sha }}. Consumed by iso/fetch-pkgs.sh and h77-update, not meant to be installed by hand." \
               cbuild-out/*.pub \
-              cbuild-out/hybrid/x86_64/*.apk \
-              cbuild-out/hybrid/x86_64/APKINDEX.tar.gz \
+              cbuild-out/hybrid/${{ matrix.arch }}/*.apk \
+              cbuild-out/hybrid/${{ matrix.arch }}/APKINDEX.tar.gz \
               cbuild-out/SHA256SUMS
             then
               exit 0

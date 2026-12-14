@@ -174,9 +174,13 @@
 # /etc/skel: cports d11913dbc ("cbuild: forbid /etc/skel in lint")
 # reserves /etc/skel for the machine admin. mklive.sh copies it into the
 # image's /etc/skel, which the live user and both installers start from.
+#
+# 2026-12-14: h77-update picks its release by architecture
+# (apk --print-arch): "h77-pkgs" on x86_64 as before, "h77-pkgs-<arch>"
+# elsewhere -- CI now also builds aarch64 (issue #3).
 pkgname = "h77-dots"
 pkgver = "0.1.0"
-pkgrel = 5
+pkgrel = 6
 build_style = "meta"
 pkgdesc = "General app dotfiles for hybrid-d77"
 license = "custom:meta"
