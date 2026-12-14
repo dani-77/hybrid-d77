@@ -22,8 +22,24 @@ name: Build hybrid-d77 packages
 # override from the inside. Fixed by disabling that sysctl on the
 # runner (not in the container) before building.
 
+#
+# The weekly schedule is an early warning, not a release: Chimera changes
+# apk-tools, cbuild and the toolchain under us often, and without it a
+# breaking change only shows up on the next push to pkg/. Scheduled runs
+# build everything against the current cports master but never publish
+# (the releases stay those of the last push), and a failure mails the
+# owner the usual GitHub way. Started by hand, "publish" (default on)
+# picks between the old build-and-publish and the same build-only check.
+
 on:
-  workflow_dispatch: {}
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the releases when the build passes
+        type: boolean
+        default: true
   push:
     paths:
       - "pkg/**"
@@ -109,6 +125,7 @@ jobs:
           sha256sum *.pub >> SHA256SUMS
 
       - name: Publish release
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
