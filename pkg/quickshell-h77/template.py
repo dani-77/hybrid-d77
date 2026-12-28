@@ -66,7 +66,7 @@ url = "https://quickshell.org"
 source = (
     f"https://git.outfoxxed.me/quickshell/quickshell/archive/v{pkgver}.tar.gz"
 )
-sha256 = "f14115a73c9fff6aa6399f924b632e88c3ce2cead2657f814a7825341f35baad"
+sha256 = "fb54ea8df1009e1b30b8b772b6b01216ca52189c625f448cc4db4ddb1dae7fcd"
 options = ["!cross"]
 # No install_license: LGPL-3.0-only is a standard SPDX license, which
 # cbuild's lint refuses to see installed again.
